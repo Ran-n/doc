@@ -1,14 +1,19 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/05/05 19:02:30.613699 )
-[//]: # (+ Revised: 	2026/08/04 20:18:50.135258 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/05/05 19:02:30.613699
++ Revised: 	2026/12/21 16:38:42.083763
+-->
 
 # Changelog
 
 All notable changes to this project are documented here.
 
 ---
+
+## [2026-12-21]
+
+### Changed
+- **The way back to breren.com (`docs/index.html`)** — the "Breren ↗" nav link became Breren's mark with BREREN under it, at the far left of the header, as on every Breren site: it grows a little and lights up on hover. On screens under 600 px the nav links get a row of their own, so the header no longer runs off the side.
 
 ## [2026-08-04]
 
