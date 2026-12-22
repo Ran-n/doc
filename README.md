@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/06/18 12:58:21.273277 )
-[//]: # (+ Revised: 	2026/08/04 13:12:18.608781 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/06/18 12:58:21.273277
++ Revised: 	2026/12/22 09:51:55.936423
+-->
 
 # doc
 
@@ -24,7 +24,7 @@ Free for personal and non-commercial use. Commercial use requires a revenue-shar
 
 Past versions are archived in [`licenses/`](https://github.com/Ran-n/doc/tree/main/licenses): [PBL v1.0](https://github.com/Ran-n/doc/blob/main/licenses/pbl_v1.0.md).
 
-See the [version history page](https://ran-n.github.io/doc/) for a browsable overview of every released version.
+Read it on the [license page](https://ran-n.github.io/doc/), with the earlier editions and translations of the text. Which translations exist is tracked in [TRANSLATIONS.md](TRANSLATIONS.md).
 
 ---
 

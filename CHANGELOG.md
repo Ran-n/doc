@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/21 16:38:42.083763
++ Revised: 	2026/12/22 09:57:05.499296
 -->
 
 # Changelog
@@ -10,10 +10,27 @@ All notable changes to this project are documented here.
 
 ---
 
-## [2026-12-21]
+## [2026-12-22]
 
 ### Changed
 - **The way back to breren.com (`docs/index.html`)** — the "Breren ↗" nav link became Breren's mark with BREREN under it, at the far left of the header, as on every Breren site: it grows a little and lights up on hover. On screens under 600 px the nav links get a row of their own, so the header no longer runs off the side.
+- **Header in the Breren page column (`docs/index.html`)** — the header sits in the same 960 px column as every Breren page with the mark alone on the left: the small "PayBack License" name repeated the big title under it, and the Source link repeated each version's own source links, so both are gone, and the header fits on one row on a phone.
+- **Translation status moved out of the published site** — `docs/license-text/BACKLOG.md` was copied to every Pages host along with the page. It now lives at the repo root as `TRANSLATIONS.md`, with the notes about how earlier translation attempts went dropped, and the README links to it. The README also stops calling the page a "version history page".
+
+### Fixed
+- **CONTRIBUTORS and VOTE templates showed as stray "BOX0" and "BOX1" lines (`docs/index.html`)** — the template token was matched after `trim()`, which removed the spaces the pattern needs, so the framed specimens in PBL v2.0 never became code panels. The token is matched as written now.
+- **License text indented twice (`docs/index.html`)** — the parsed text came wrapped in a second `.lic-doc` box inside the card's own, doubling the side padding; on a phone the text column lost about 55 px. The parser now hands back its parts without the extra box.
+- **Theme button spoke the old language (`docs/index.html`)** — its tooltip and screen-reader label kept the language the page loaded in after a switch. Changing language now relabels it.
+- **Language set by breren.com left the picker behind (`docs/index.html`)** — an `rn-preset` message changed the text but not the picker's flag and name or the page's `lang` attribute. It now goes through the same path as picking a language by hand.
+- **404s in the console for every translation that doesn't exist (`docs/index.html`)** — the page probed for a file in each language and let the missing ones fail. It now keeps a list of the texts that exist (`TRANSLATIONS` in the script) and asks only for those.
+- **Page dead when the browser blocks storage (`docs/index.html`)** — when embedded on another site with storage blocked, the first `localStorage` call threw and stopped the whole script, so no license text appeared. Storage access is guarded now; the language and theme then last for the visit, and the theme toggle still flips both ways. An unknown stored theme value falls back to the system one.
+- **English left in translated pages (`docs/index.html`)** — the "Version 1.0" archive title and the load-failure message were English in every language; both are in all eight now. A failed load is also logged to the console with the file name and can be retried, instead of failing quietly for good.
+- **Long clause titles dropped below their number (`docs/index.html`)** — on a phone a title like "Commercial use requires agreement" moved to its own line under "3."; it now wraps beside the number.
+- **Condense button didn't say whether the text was open (`docs/index.html`)** — it gained `aria-expanded` and `aria-controls`.
+
+### Removed
+- Unused `link_github` string from all eight languages (`docs/index.html`).
+- The `[2026-06-25]` section of this changelog: it described a Discord bot (commit 755255b) and was never about this repo. The `[2026-05-06]` heading that appeared twice is now `[2026-05-06] (2)` for the later one.
 
 ## [2026-08-04]
 
@@ -34,25 +51,6 @@ All notable changes to this project are documented here.
 - **License page redesign, round 2: current text is primary, not one entry among versions (`docs/index.html`)** — the v2.0 license is no longer nested in a `<details>`/`<summary>` toggle alongside past versions (a shape it briefly had); it's now the page's default, always-visible content, headed by a version pill and "in effect since" date instead of a "current" badge inside an accordion row. Superseded versions moved out of a flat list into a single "Earlier editions" archive drawer (closed by default, tagged "Superseded"), so checking out an old version reads as an explicit, opt-in action rather than scrolling a changelog. Hero copy and all 8 language translations updated to match — dropped "version history" framing from the title, meta description, and lede.
 - **License text externalized** — moved out of inline JS template literals into `docs/license-text/pbl-{v1.0,v2.0}.<lang>.txt`, fetched at render time instead of being baked into the page; falls back to English automatically when a language's file doesn't exist yet.
 - **Multi-language license text** — added Spanish, Portuguese, French, German, Galician, and Japanese translations of PBL v1.0 (`docs/license-text/pbl-v1.0.*.txt`), with a "courtesy translation, English is binding" notice shown whenever a non-English translation is displayed. PBL v2.0 (the current version) is English-only for now — translating it is a much larger job and remains open; other languages transparently fall back to English for it with no notice shown.
-
----
-
-## [2026-06-25]
-
-### Fixed
-- **Reply pattern sweep** — all bot command replies that were inadvertently public now correctly use `replyEphemeral`:
-  - `role.ts` — grant, revoke, create, and delete confirmations
-  - `help.ts` — "couldn't load" and "no command found" error responses
-  - `membercount.ts` — "can only be used in a server" error response
-  - `serverstats.ts` — overview, channels, and membercount subcommands (were public while mods/protection subs were ephemeral)
-  - `leveling.ts` — three list views used raw `flags: 64` (no auto-delete); converted to `replyEphemeral(..., { persist: true })`
-  - `botinfo.ts` — two views used `flags: ["Ephemeral"]` (string-array form, no auto-delete); converted to `replyEphemeral(..., { persist: true })`
-- **Channel topics** — every bot-created text channel now includes a meaningful topic:
-  - Support ticket channels (`ticketPanel.ts`) — "Support ticket — use the controls below to manage this ticket."
-  - Verification ticket channels (`verification.ts`) — "Verification ticket — staff will review your application here."
-  - `media-duplication-ω` (`messageCreate.ts`) — "Alerts for duplicate and catfish media detected across monitored servers."
-- **Jail channel naming** — jail channels now follow the ω naming convention (`jail-{username}-ω`) and include a topic describing their purpose
-- **`profile-review-ω` auto-provisioning** — channel was declared as a constant but never created; added to `ensureProfilesChannels` with staff-only permission overwrites and to the `purgeDuplicates` deduplication list
 
 ---
 
@@ -217,7 +215,7 @@ All notable changes to this project are documented here.
 
 ---
 
-## [2026-05-06]
+## [2026-05-06] (2)
 
 ### Added
 - `TODO.md` — todo list for pending review items

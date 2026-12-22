@@ -8,8 +8,10 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9C%3C/text%3E%3C/svg%3E">
 <script>
 (function () {
-  var t = localStorage.getItem('rn-theme');
-  if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  // Storage can be blocked when the page is embedded on another site.
+  var t = null;
+  try { t = localStorage.getItem('rn-theme'); } catch (e) { /* storage blocked: follow the OS */ }
+  if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', t);
 })();
 </script>
@@ -53,20 +55,9 @@
   header.site {
     display: flex; align-items: center; justify-content: space-between;
     gap: 1rem; padding: 1.5rem 0;
+    /* The same 960 px column, 24 px from the top, as every Breren page. */
+    max-width: 912px; margin: 0 auto;
   }
-  .brand {
-    display: flex; align-items: center; gap: 0.6rem; text-decoration: none;
-    font-family: 'Unbounded', sans-serif; font-weight: 700; font-size: 1rem;
-    letter-spacing: 0.02em; color: var(--fg); flex: none;
-  }
-  nav.site-links {
-    display: flex; align-items: center; gap: 1.6rem; font-size: 0.86rem;
-    font-weight: 600; color: var(--fg-muted); flex: 1 1 auto;
-    justify-content: flex-end; flex-wrap: wrap;
-  }
-  nav.site-links a { text-decoration: none; transition: color 0.15s; }
-  nav.site-links a:hover, nav.site-links a:focus-visible { color: var(--fg); }
-  nav.site-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   /* The way back to breren.com: Breren's mark with its name under it, the
      same on every Breren site. */
   .brand-home {
@@ -102,19 +93,6 @@
     .brand-home:hover svg, .brand-home:focus-visible svg { transform: none; }
   }
 
-  /* A thin line between Breren's mark and this site's own name. */
-  .brand-home + .brand {
-    margin-inline-start: 0.35rem;
-    padding-inline-start: 1.35rem;
-    border-inline-start: 1px solid var(--card-border);
-  }
-  /* Narrow screens: the links get a row of their own under the mark, the
-     name and the toolbar, so nothing runs off the side. */
-  @media (max-width: 600px) {
-    header.site { flex-wrap: wrap; row-gap: 1.4rem; }
-    header.site .brand { margin-inline-end: auto; }
-    nav.site-links { order: 3; flex-basis: 100%; justify-content: center; gap: 1.2rem; }
-  }
   .toolbar { display: flex; align-items: center; gap: 0.5rem; flex: none; }
   .lang-picker { position: relative; }
   .lang-trigger {
@@ -247,7 +225,7 @@
     flex: none; font-family: 'JetBrains Mono', monospace; font-weight: 700;
     font-size: 0.8rem; color: var(--accent);
   }
-  .lic-clause-title { font-weight: 700; font-size: 0.9rem; color: var(--fg); text-transform: uppercase; }
+  .lic-clause-title { flex: 1 1 0; min-width: 0; font-weight: 700; font-size: 0.9rem; color: var(--fg); text-transform: uppercase; }
   .lic-p { margin: 0 0 0.7rem; color: var(--fg); }
   .lic-p:last-child { margin-bottom: 0; }
   .lic-p strong.lic-lead { color: var(--fg); }
@@ -372,10 +350,6 @@
       </svg>
       <span class="brand-home-name">Breren</span>
     </a>
-    <a class="brand" href="#top">PayBack License</a>
-    <nav class="site-links">
-      <a href="https://github.com/Ran-n/doc" id="nav-source" target="_top">Source</a>
-    </nav>
     <div class="toolbar">
       <div class="lang-picker">
         <button class="lang-trigger" id="lang-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
@@ -405,7 +379,7 @@
       </div>
       <div class="license-card">
         <div class="license-card-head">
-          <button type="button" class="lic-condense-toggle" id="current-condense-toggle"><span class="chevron" aria-hidden="true">▸</span></button>
+          <button type="button" class="lic-condense-toggle" id="current-condense-toggle" aria-expanded="true" aria-controls="current-body"><span class="chevron" aria-hidden="true">▸</span></button>
           <button type="button" class="lic-original-toggle" id="current-original-toggle" hidden></button>
           <div class="lic-sources">
             <span class="lic-source-group">
@@ -434,7 +408,7 @@
         <div class="archive-list">
           <details class="archive-entry">
             <summary>
-              <span class="archive-entry-title"><span class="chevron">▸</span><span class="archive-tag" id="archive-tag-v1">Superseded</span> Version 1.0</span>
+              <span class="archive-entry-title"><span class="chevron">▸</span><span class="archive-tag" id="archive-tag-v1">Superseded</span> <span id="v1-title">Version 1.0</span></span>
               <span class="archive-entry-date" id="v1-date">Released 2026-04-18</span>
             </summary>
             <div class="license-card">
@@ -497,18 +471,30 @@
     { code: 'zh', flag: FLAG_CN, name: '中文' },
     { code: 'ja', flag: FLAG_JP, name: '日本語' }
   ];
+  // localStorage throws when the browser blocks storage for an embedded
+  // page; the choices then last for this visit only.
+  var sessionSettings = {};
+  function readSetting(key) {
+    try { return localStorage.getItem(key); } catch (e) { return sessionSettings[key] || null; }
+  }
+  function writeSetting(key, value) {
+    sessionSettings[key] = value;
+    try { localStorage.setItem(key, value); } catch (e) {
+      console.warn('Cannot save the ' + key + ' setting:', e);
+    }
+  }
+
   var SUPPORTED = LANGUAGES.map(function (l) { return l.code; });
   var BY_CODE = {};
   LANGUAGES.forEach(function (l) { BY_CODE[l.code] = l; });
 
   var STRINGS = {
     en: {
-      nav_source: 'Source',
       eyebrow: 'License',
       hero_title: 'PayBack License (PBL)',
       hero_lede: 'Free for personal, academic, and non-commercial use. This is the license every Ran# project ships under — read below, in full.',
       effective_note: 'In effect since 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Raw text',
+      link_raw: 'Raw text',
       archive_toggle_label: 'Earlier editions (1)',
       archive_intro: 'Superseded text, kept for reference. Only the edition above is currently in force.',
       archive_tag: 'Superseded', v1_date: 'Released 2026-04-18',
@@ -516,15 +502,15 @@
       theme_light: 'Switch to light mode', theme_dark: 'Switch to dark mode',
       translation_notice: '',
       view_original: 'View original', view_translation: 'View translation',
-      condense_label: 'Condense', expand_label: 'Expand'
+      condense_label: 'Condense', expand_label: 'Expand',
+      v1_title: 'Version 1.0', load_error: 'Unable to load the license text. Please reload the page.'
     },
     gl: {
-      nav_source: 'Código',
       eyebrow: 'Licenza',
       hero_title: 'PayBack License (PBL)',
       hero_lede: 'Gratuíta para uso persoal, académico e non comercial. Esta é a licenza que usa cada proxecto de Ran# — lese enteira máis abaixo.',
       effective_note: 'En vigor desde o 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Texto en bruto',
+      link_raw: 'Texto en bruto',
       archive_toggle_label: 'Edicións anteriores (1)',
       archive_intro: 'Texto substituído, conservado como referencia. Só a edición de arriba está actualmente en vigor.',
       archive_tag: 'Substituída', v1_date: 'Publicada o 2026-04-18',
@@ -532,15 +518,15 @@
       theme_light: 'Cambiar a modo claro', theme_dark: 'Cambiar a modo escuro',
       translation_notice: 'Esta é unha tradución de cortesía. O texto en inglés é a versión vinculante e autoritativa desta licenza.',
       view_original: 'Ver orixinal', view_translation: 'Ver tradución',
-      condense_label: 'Condensar', expand_label: 'Expandir'
+      condense_label: 'Condensar', expand_label: 'Expandir',
+      v1_title: 'Versión 1.0', load_error: 'Non se puido cargar o texto da licenza. Recarga a páxina.'
     },
     es: {
-      nav_source: 'Código',
       eyebrow: 'Licencia',
       hero_title: 'PayBack License (PBL)',
       hero_lede: 'Gratuita para uso personal, académico y no comercial. Esta es la licencia que usa cada proyecto de Ran# — léela completa a continuación.',
       effective_note: 'En vigor desde el 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Texto sin formato',
+      link_raw: 'Texto sin formato',
       archive_toggle_label: 'Ediciones anteriores (1)',
       archive_intro: 'Texto sustituido, conservado como referencia. Solo la edición de arriba está actualmente en vigor.',
       archive_tag: 'Sustituida', v1_date: 'Publicada el 2026-04-18',
@@ -548,15 +534,15 @@
       theme_light: 'Cambiar a modo claro', theme_dark: 'Cambiar a modo oscuro',
       translation_notice: 'Esta es una traducción de cortesía. El texto en inglés es la versión vinculante y autoritativa de esta licencia.',
       view_original: 'Ver original', view_translation: 'Ver traducción',
-      condense_label: 'Condensar', expand_label: 'Expandir'
+      condense_label: 'Condensar', expand_label: 'Expandir',
+      v1_title: 'Versión 1.0', load_error: 'No se pudo cargar el texto de la licencia. Recarga la página.'
     },
     pt: {
-      nav_source: 'Código',
       eyebrow: 'Licença',
       hero_title: 'PayBack License (PBL)',
       hero_lede: 'Gratuita para uso pessoal, académico e não comercial. Esta é a licença usada por cada projeto Ran# — leia-a na íntegra abaixo.',
       effective_note: 'Em vigor desde 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Texto bruto',
+      link_raw: 'Texto bruto',
       archive_toggle_label: 'Edições anteriores (1)',
       archive_intro: 'Texto substituído, mantido para referência. Apenas a edição acima está atualmente em vigor.',
       archive_tag: 'Substituída', v1_date: 'Lançada em 2026-04-18',
@@ -564,15 +550,15 @@
       theme_light: 'Mudar para o modo claro', theme_dark: 'Mudar para o modo escuro',
       translation_notice: 'Esta é uma tradução de cortesia. O texto em inglês é a versão vinculativa e autoritativa desta licença.',
       view_original: 'Ver original', view_translation: 'Ver tradução',
-      condense_label: 'Condensar', expand_label: 'Expandir'
+      condense_label: 'Condensar', expand_label: 'Expandir',
+      v1_title: 'Versão 1.0', load_error: 'Não foi possível carregar o texto da licença. Recarregue a página.'
     },
     fr: {
-      nav_source: 'Code source',
       eyebrow: 'Licence',
       hero_title: 'PayBack License (PBL)',
       hero_lede: "Gratuite pour un usage personnel, académique et non commercial. C'est la licence utilisée par chaque projet Ran# — à lire intégralement ci-dessous.",
       effective_note: 'En vigueur depuis le 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Texte brut',
+      link_raw: 'Texte brut',
       archive_toggle_label: 'Versions antérieures (1)',
       archive_intro: "Texte remplacé, conservé à titre de référence. Seule l'édition ci-dessus est actuellement en vigueur.",
       archive_tag: 'Remplacée', v1_date: 'Publiée le 2026-04-18',
@@ -580,15 +566,15 @@
       theme_light: 'Passer en mode clair', theme_dark: 'Passer en mode sombre',
       translation_notice: "Ceci est une traduction de courtoisie. Le texte anglais est la version faisant foi et ayant force obligatoire de cette licence.",
       view_original: 'Voir l’original', view_translation: 'Voir la traduction',
-      condense_label: 'Condenser', expand_label: 'Développer'
+      condense_label: 'Condenser', expand_label: 'Développer',
+      v1_title: 'Version 1.0', load_error: 'Impossible de charger le texte de la licence. Rechargez la page.'
     },
     de: {
-      nav_source: 'Quellcode',
       eyebrow: 'Lizenz',
       hero_title: 'PayBack License (PBL)',
       hero_lede: 'Kostenlos für den persönlichen, akademischen und nicht-kommerziellen Gebrauch. Dies ist die Lizenz, unter der jedes Ran#-Projekt steht — vollständig weiter unten.',
       effective_note: 'In Kraft seit dem 2026-05-12',
-      link_github: 'GitHub', link_raw: 'Rohtext',
+      link_raw: 'Rohtext',
       archive_toggle_label: 'Frühere Ausgaben (1)',
       archive_intro: 'Abgelöster Text, zur Referenz aufbewahrt. Nur die obige Fassung ist derzeit gültig.',
       archive_tag: 'Abgelöst', v1_date: 'Veröffentlicht am 2026-04-18',
@@ -596,15 +582,15 @@
       theme_light: 'Zum hellen Modus wechseln', theme_dark: 'Zum dunklen Modus wechseln',
       translation_notice: 'Dies ist eine Übersetzung als Lesehilfe. Der englische Text ist die verbindliche und maßgebliche Fassung dieser Lizenz.',
       view_original: 'Original anzeigen', view_translation: 'Übersetzung anzeigen',
-      condense_label: 'Einklappen', expand_label: 'Ausklappen'
+      condense_label: 'Einklappen', expand_label: 'Ausklappen',
+      v1_title: 'Version 1.0', load_error: 'Der Lizenztext konnte nicht geladen werden. Bitte lade die Seite neu.'
     },
     zh: {
-      nav_source: '源代码',
       eyebrow: '许可证',
       hero_title: 'PayBack License (PBL)',
       hero_lede: '个人、学术及非商业用途免费。这是每个 Ran# 项目所使用的许可证——完整文本见下方。',
       effective_note: '自 2026-05-12 起生效',
-      link_github: 'GitHub', link_raw: '原始文本',
+      link_raw: '原始文本',
       archive_toggle_label: '历史版本（1）',
       archive_intro: '已被取代的文本，仅作参考保留。目前生效的仅为上方版本。',
       archive_tag: '已取代', v1_date: '发布于 2026-04-18',
@@ -612,15 +598,15 @@
       theme_light: '切换到浅色模式', theme_dark: '切换到深色模式',
       translation_notice: '本文为便利性翻译。英文文本为本许可证具有约束力的权威版本。',
       view_original: '查看原文', view_translation: '查看译文',
-      condense_label: '收起', expand_label: '展开'
+      condense_label: '收起', expand_label: '展开',
+      v1_title: '1.0 版', load_error: '无法加载许可证文本，请刷新页面。'
     },
     ja: {
-      nav_source: 'ソース',
       eyebrow: 'ライセンス',
       hero_title: 'PayBack License (PBL)',
       hero_lede: '個人・学術・非商業利用は無料です。すべての Ran# プロジェクトがこのライセンスの下にあります — 全文は以下でお読みいただけます。',
       effective_note: '2026-05-12 より有効',
-      link_github: 'GitHub', link_raw: '生テキスト',
+      link_raw: '生テキスト',
       archive_toggle_label: '過去の版（1）',
       archive_intro: '置き換えられたテキストです。参考として保存されています。現在有効なのは上記の版のみです。',
       archive_tag: '旧版', v1_date: '2026-04-18 リリース',
@@ -628,7 +614,8 @@
       theme_light: 'ライトモードに切り替える', theme_dark: 'ダークモードに切り替える',
       translation_notice: 'これは参考用の翻訳です。本ライセンスの拘束力を持つ正式なテキストは英語版です。',
       view_original: '原文を表示', view_translation: '翻訳を表示',
-      condense_label: '折りたたむ', expand_label: '展開する'
+      condense_label: '折りたたむ', expand_label: '展開する',
+      v1_title: 'バージョン 1.0', load_error: 'ライセンス本文を読み込めませんでした。ページを再読み込みしてください。'
     }
   };
 
@@ -644,23 +631,19 @@
 
   window.addEventListener('message', function (e) {
     if (TRUSTED_ORIGINS.indexOf(e.origin) === -1 || !e.data || e.data.type !== 'rn-preset') return;
-    var lang = (e.data.lang || '').toLowerCase();
-    if (lang && SUPPORTED.indexOf(lang) !== -1) {
-      localStorage.setItem('rn-lang', lang);
-      currentLang = detectLang();
-      applyTexts();
-    }
-    var theme = (e.data.theme || '').toLowerCase();
+    var lang = String(e.data.lang || '').toLowerCase();
+    if (lang && SUPPORTED.indexOf(lang) !== -1) selectLang(lang);
+    var theme = String(e.data.theme || '').toLowerCase();
     if (theme === 'light' || theme === 'dark') {
-      localStorage.setItem('rn-theme', theme);
-      applyTheme(effectiveTheme());
+      writeSetting('rn-theme', theme);
+      applyTheme(theme);
     }
   });
 
   var currentLang = detectLang();
 
   function detectLang() {
-    var stored = localStorage.getItem('rn-lang');
+    var stored = readSetting('rn-lang');
     if (stored && SUPPORTED.indexOf(stored) !== -1) return stored;
     var candidates = navigator.languages || [navigator.language || 'en'];
     for (var i = 0; i < candidates.length; i++) {
@@ -676,7 +659,6 @@
   }
 
   function applyTexts() {
-    document.getElementById('nav-source').textContent = t('nav_source');
     document.getElementById('eyebrow').textContent = t('eyebrow');
     document.getElementById('hero-title').textContent = t('hero_title');
     document.getElementById('hero-lede').textContent = t('hero_lede');
@@ -684,10 +666,12 @@
     document.getElementById('archive-toggle-label').textContent = t('archive_toggle_label');
     document.getElementById('archive-intro').textContent = t('archive_intro');
     document.getElementById('archive-tag-v1').textContent = t('archive_tag');
+    document.getElementById('v1-title').textContent = t('v1_title');
     document.getElementById('v1-date').textContent = t('v1_date');
     document.getElementById('footer-note').firstChild.textContent = t('footer_note');
     updateRawTitles();
     updateCondenseLabel();
+    updateThemeButtonLabel();
     renderLicenses();
     updateBrerenLinks();
   }
@@ -737,6 +721,17 @@
   var LICENSE_CACHE = {};
   var licenseRenderToken = 0;
 
+  // The languages each text exists in under license-text/. Asking only for
+  // these keeps a missing translation from showing up as a 404; when one is
+  // added, add its code here too.
+  var TRANSLATIONS = {
+    'pbl-v2.0': ['en'],
+    'pbl-v1.0': ['en', 'gl', 'es', 'pt', 'fr', 'de', 'ja']
+  };
+  function hasText(basename, lang) {
+    return (TRANSLATIONS[basename] || []).indexOf(lang) !== -1;
+  }
+
   // Per-card override: when true, that card shows the English original even
   // though the page's UI language is a translation. Toggled independently
   // per document by the "view original / view translation" button.
@@ -766,31 +761,19 @@
     if (!bodyEl) return;
     var uiLang = currentLang;
     var showOriginal = ORIGINAL_OVERRIDE[bodyId];
-    var requestedLang = showOriginal ? 'en' : uiLang;
-    var resolvedLang = requestedLang;
+    // Whether a translation exists for the UI language, independent of the
+    // override — decides whether the toggle button shows at all.
+    var hasTranslation = uiLang !== 'en' && hasText(basename, uiLang);
+    var resolvedLang = (!showOriginal && hasTranslation) ? uiLang : 'en';
 
     // Hide any notice left over from a previous language immediately —
     // otherwise it stays on screen (showing the wrong language) until this
     // fetch resolves, instead of disappearing the moment the switch happens.
     if (noticeEl) noticeEl.hidden = true;
 
-    // Whether a translation actually exists for the UI language, independent
-    // of the override above — decides whether the toggle button shows at all.
-    var translationExists = uiLang === 'en'
-      ? Promise.resolve(false)
-      : fetchLicenseText(basename, uiLang).then(function () { return true; }, function () { return false; });
-
-    var textPromise = fetchLicenseText(basename, requestedLang)
-      .catch(function () {
-        if (requestedLang === 'en') throw new Error('missing base license text: ' + basename);
-        resolvedLang = 'en';
-        return fetchLicenseText(basename, 'en');
-      });
-
-    Promise.all([textPromise, translationExists])
-      .then(function (results) {
+    fetchLicenseText(basename, resolvedLang)
+      .then(function (text) {
         if (token !== licenseRenderToken) return; // superseded by a later language switch
-        var text = results[0], hasTranslation = results[1];
         bodyEl.innerHTML = '';
         bodyEl.appendChild(parseLicenseText(text));
         if (noticeEl) {
@@ -811,9 +794,11 @@
           }
         }
       })
-      .catch(function () {
+      .catch(function (err) {
+        console.error('License text ' + basename + '.' + resolvedLang + ' failed to load:', err);
+        delete LICENSE_CACHE[basename + '.' + resolvedLang]; // let a later render try again
         if (token !== licenseRenderToken) return;
-        bodyEl.textContent = 'Unable to load license text.';
+        bodyEl.textContent = t('load_error');
       });
   }
 
@@ -848,6 +833,7 @@
     btn.addEventListener('click', function () {
       currentCondensed = !currentCondensed;
       btn.closest('.license-card').classList.toggle('lic-condensed', currentCondensed);
+      btn.setAttribute('aria-expanded', String(!currentCondensed));
       updateCondenseLabel();
     });
   }
@@ -979,7 +965,8 @@
     paragraphs.forEach(function (para) {
       var first = para[0];
 
-      var boxMatch = /^ BOX(\d+) $/.exec(first.trim());
+      // Matched untrimmed: the spaces around the token are part of it.
+      var boxMatch = /^ BOX(\d+) $/.exec(first);
       if (boxMatch && para.length === 1) {
         listState.open = null;
         target.appendChild(makeTemplatePanel(boxes[+boxMatch[1]]));
@@ -1071,8 +1058,9 @@
       if (/^─{5,}$/.test(l.trim())) divIdx.push(idx);
     });
 
-    var container = document.createElement('div');
-    container.className = 'lic-doc';
+    // A fragment, not another .lic-doc box: the card's own .lic-doc already
+    // pads the text, and a second one doubled the indent.
+    var container = document.createDocumentFragment();
 
     var headerLines = lines.slice(0, divIdx.length ? divIdx[0] : lines.length);
     var copyrightLine = headerLines.filter(function (l) { return l.indexOf('Copyright') === 0; })[0];
@@ -1154,7 +1142,7 @@
 
   function selectLang(code) {
     currentLang = code;
-    localStorage.setItem('rn-lang', code);
+    writeSetting('rn-lang', code);
     document.documentElement.lang = code;
     setupLangPicker._update();
     applyTexts();
@@ -1163,8 +1151,8 @@
   // ---- theme --------------------------------------------------------
 
   function effectiveTheme() {
-    var stored = localStorage.getItem('rn-theme');
-    if (stored) return stored;
+    var stored = readSetting('rn-theme');
+    if (stored === 'light' || stored === 'dark') return stored;
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
   }
   function applyTheme(theme) {
@@ -1183,7 +1171,7 @@
   function setupThemeToggle() {
     document.getElementById('theme-toggle').addEventListener('click', function () {
       var next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      localStorage.setItem('rn-theme', next);
+      writeSetting('rn-theme', next);
       applyTheme(next);
     });
   }

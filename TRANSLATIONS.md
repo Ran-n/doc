@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/08/04 18:26:57.404232 )
-[//]: # (+ Revised: 	2026/08/04 18:26:57.404232 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/08/04 18:26:57.404232
++ Revised: 	2026/12/22 09:51:50.625650
+-->
 
 # License translation backlog
 
@@ -27,11 +27,9 @@ Language codes match the site's language picker: `gl, en, es, pt, fr, de, zh, ja
 | zh | `pbl-v2.0.zh.txt` | **missing** |
 | ja | `pbl-v2.0.ja.txt` | **missing** |
 
-None of the v2.0 translations have been done yet. v2.0 is the long document (~2,000
-lines, governance/voting/forking clauses) — full translation attempts for all seven
-languages failed on 2026-08-04 (output-size limits on single-shot generation, and the
-account's monthly spend limit was hit partway through retries). Redoing this properly
-means translating each language in small chunks across multiple turns, not as one pass.
+None of the v2.0 translations exist yet. v2.0 is the long one (~2,000 lines of
+governance, voting and forking clauses), so each language is best done a section at a
+time rather than in one go.
 
 ## PBL v1.0 (superseded — `pbl-v1.0.<lang>.txt`)
 
@@ -46,9 +44,7 @@ means translating each language in small chunks across multiple turns, not as on
 | zh | `pbl-v1.0.zh.txt` | **missing** |
 | ja | `pbl-v1.0.ja.txt` | done |
 
-v1.0 is short (~80 lines) so six of the seven translations completed before hitting
-any limit. Chinese (`zh`) never got a v1.0 pass — its agent run was spent entirely on
-a partial, incomplete v2.0 attempt and died before reaching v1.0.
+v1.0 is short (~80 lines). Only Chinese (`zh`) is still missing.
 
 ## Adding a translation
 
@@ -59,5 +55,7 @@ a partial, incomplete v2.0 attempt and died before reaching v1.0.
    `a) ` lettered items, and all literal file-format field names/paths/extensions
    left untranslated.
 2. Save it as `docs/license-text/pbl-<version>.<lang>.txt`.
-3. No code change needed — the page fetches whatever file exists for the current
-   language and falls back to English automatically if it's absent.
+3. Add the language code to that version's list in `TRANSLATIONS` near the top of
+   the license-text code in `docs/index.html`. The page only asks for the files that
+   list names, so a missing translation never shows up as a failed request; a file
+   that isn't listed is never shown.
