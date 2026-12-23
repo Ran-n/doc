@@ -1,12 +1,22 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/23 16:24:44.097051
++ Revised: 	2026/12/23 23:16:54.398965
 -->
 
 # Changelog
 
 All notable changes to this project are documented here.
+
+---
+
+## [2026-12-23] (3)
+
+### Changed
+- The checks run on the PC before each push, and on GitHub only for pull requests
+
+### Removed
+- The GitLab Pages copy of the license page; GitHub Pages publishes it
 
 ---
 

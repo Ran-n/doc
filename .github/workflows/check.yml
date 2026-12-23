@@ -1,14 +1,15 @@
 # ------------------------------------------------------------------------------
 #+ Authors: 	Ran# <ran.hash@proton.me>
 #+ Created: 	2026/12/23 14:48:53.872750
-#+ Revised: 	2026/12/23 14:48:53.872750
+#+ Revised: 	2026/12/23 23:16:54.220635
 # ------------------------------------------------------------------------------
 
+# Pull requests, and any branch by hand (gh workflow run check.yml --ref <branch>). A push to main runs scripts/ci.sh on
+# the maintainer's PC first.
 name: check
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

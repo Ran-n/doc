@@ -2,10 +2,10 @@
 # ------------------------------------------------------------------------------
 #+ Authors: 	Ran# <ran.hash@proton.me>
 #+ Created: 	2026/12/23 14:48:51.055423
-#+ Revised: 	2026/12/23 15:11:14.061331
+#+ Revised: 	2026/12/23 23:16:54.603902
 # ------------------------------------------------------------------------------
 
-# Every check of this repo, side by side. GitHub Actions calls it, and it runs here before each push.
+# Every check of this repo, side by side. It runs here before each push, and on GitHub for pull requests.
 # Usage: scripts/ci.sh [scripts|tests|texts|page]...   (no name: all of them)
 set -euo pipefail
 cd "$(dirname "$0")/.."

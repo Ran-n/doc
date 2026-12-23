@@ -2,11 +2,11 @@
 # ------------------------------------------------------------------------------
 #+ Authors: 	Ran# <ran.hash@proton.me>
 #+ Created: 	2026/12/23 14:48:51.292538
-#+ Revised: 	2026/12/23 14:48:51.292538
+#+ Revised: 	2026/12/23 23:16:54.700868
 # ------------------------------------------------------------------------------
 
 # Publishes docs/ of the committed main to the "pages" branch, which Codeberg Pages serves.
-# GitHub and GitLab publish docs/ by themselves on every push; run this after pushing main to Codeberg.
+# GitHub publishes docs/ by itself on every push; run this after pushing main to Codeberg.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
