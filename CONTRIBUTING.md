@@ -1,8 +1,8 @@
-[//]: # ( ---------------------------------------------------------------------- )
-[//]: # (+ Authors: 	Ran# <ran.hash@proton.me> )
-[//]: # (+ Created: 	2026/05/05 10:11:02.891629 )
-[//]: # (+ Revised: 	2026/05/12 14:23:31.269403 )
-[//]: # ( ---------------------------------------------------------------------- )
+<!--
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/05/05 10:11:02.891629
++ Revised: 	2026/12/23 14:52:40.209146
+-->
 
 # Contributing
 
@@ -16,6 +16,7 @@ Thank you for your interest in contributing.
 - [Reporting Bugs](#reporting-bugs)
 - [Suggesting Features](#suggesting-features)
 - [Submitting Changes](#submitting-changes)
+- [Working on This Repository](#working-on-this-repository)
 - [Review Process](#review-process)
 - [Commit Style](#commit-style)
 - [License](#license)
@@ -61,6 +62,22 @@ Open an issue and describe:
 7. Include an [AI disclosure](#ai-disclosure) in the PR description — this is required
 
 Keep each pull request focused on a single concern. Unrelated changes belong in separate PRs.
+
+---
+
+## Working on This Repository
+
+The license page is plain HTML, CSS and JavaScript in `docs/`, with no build step. It loads each license text from `docs/license-text/`, so open it through a web server (`python -m http.server -d docs`), not as a file.
+
+Run every check before you push. It needs [uv](https://docs.astral.sh/uv/) and Node.js, and downloads its own browser the first time:
+
+```
+bash scripts/ci.sh
+```
+
+GitHub and GitLab publish `docs/` on every push to `main`. Codeberg Pages serves the `pages` branch instead, so after pushing `main` to Codeberg the maintainer runs `bash scripts/publish_codeberg_pages.sh`.
+
+Planned work is in [TODO.md](TODO.md).
 
 ---
 
@@ -112,7 +129,7 @@ Rules:
 
 ## License
 
-By contributing, you agree that your work will be released under the [PayBack License (PBL)](LICENSE). Free for personal and non-commercial use. Commercial use requires a revenue-share agreement — contact [ran.hash@proton.me](mailto:ran.hash@proton.me).
+By contributing, you agree that your work will be released under the [PayBack License (PBL) v2.0](LICENSE). Free for personal and non-commercial use. Commercial use requires a revenue-share agreement — contact [ran.hash@proton.me](mailto:ran.hash@proton.me).
 
 **What qualifies as a meaningful contribution:** new features, bug fixes, and substantive code changes. Documentation, formatting, and comment-only changes do not qualify.
 

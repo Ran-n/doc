@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/23 12:04:03.942185
++ Revised: 	2026/12/23 15:05:02.515713
 -->
 
 # Changelog
@@ -14,6 +14,22 @@ All notable changes to this project are documented here.
 
 ### Added
 - `licenses/pbl_v2.0.md` — the current license is archived again, as an exact copy of `LICENSE`; the README links it
+- Automatic checks (`scripts/ci.sh`, run by GitHub Actions) — the license copies agree, every language has every text, and the page works in both themes, on wide and narrow screens
+- `scripts/publish_codeberg_pages.sh` — publishes `docs/` to Codeberg Pages
+- CONTRIBUTING explains how to run, check and publish the license page
+
+### Changed
+- The license page is split into `docs/css/page.css` and one script per job in `docs/js/`, instead of one 1,190-line file
+- GitLab pipelines run only for `main`, tags, merge requests and by hand
+- CONTRIBUTING names the license version
+
+### Removed
+- `.woodpecker.yml` — it never ran, so Codeberg Pages was never updated by it
+
+### Fixed
+- **Codeberg Pages showed no license text** — its copy of the page asked for text files that had never been published there
+- **Hard-to-read small text on the license page** — grey and orange text in the light theme, and grey and purple text in the dark theme, now have a contrast of at least 4.5:1, with breren.com's colors where it has one
+- Scrollbars and form controls follow the theme picked on the page, not the system's
 
 ---
 
