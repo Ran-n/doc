@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""
+Authors: Ran# <ran.hash@proton.me>
+Created: 2026/12/23 14:48:52.322538
+Revised: 2026/12/23 15:09:00.787846
+
+The license page in a real browser: both themes, wide and narrow, every language.
+"""
+
+import pytest
+
+LANGUAGES = ["gl", "en", "es", "pt", "fr", "de", "zh", "ja"]
+
+# Every visible element with text of its own whose contrast with what is behind it is under 4.5:1.
+LOW_CONTRAST = """() => {
+  const canvas = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+  const rgba = c => { canvas.clearRect(0, 0, 1, 1); canvas.fillStyle = c; canvas.fillRect(0, 0, 1, 1);
+    return [...canvas.getImageData(0, 0, 1, 1).data]; };
+  const lum = c => { const [r, g, b] = c.map(v => { v /= 255;
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+  const root = rgba(getComputedStyle(document.documentElement).getPropertyValue('--bg'));
+  const behind = el => { const layers = [];
+    for (let e = el; e; e = e.parentElement) layers.push(rgba(getComputedStyle(e).backgroundColor));
+    return layers.reduceRight((under, l) => under.map((v, i) => i < 3 ? v + (l[i] - v) * l[3] / 255 : v), root); };
+  const bad = {};
+  for (const el of document.querySelectorAll('body *')) {
+    if (el.closest('svg, [aria-hidden=true]') || !el.checkVisibility()) continue;
+    if (![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+    const a = lum(rgba(getComputedStyle(el).color).slice(0, 3)), b = lum(behind(el).slice(0, 3));
+    const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    if (ratio < 4.5) bad[el.className || el.id || el.tagName] = ratio.toFixed(2);
+  }
+  return bad;
+}"""
+
+
+@pytest.mark.parametrize("scheme", ["light", "dark"])
+@pytest.mark.parametrize("width", [1280, 390])
+def test_all_text_is_readable_and_nothing_overflows(open_page, scheme, width):
+    page = open_page(scheme=scheme, width=width)
+    page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+    page.wait_for_selector("#v1-body .lic-clause")
+    assert page.evaluate("document.documentElement.dataset.theme") == scheme
+    assert page.evaluate(LOW_CONTRAST) == {}
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+
+def test_whole_license_is_rendered(open_page):
+    page = open_page()
+    numbers = page.locator("#current-body .lic-num").all_text_contents()
+    assert numbers[0] == "1." and numbers[-1] == "46." and {"21a.", "21b.", "26b."} <= set(numbers)
+    panels = page.locator("#current-body pre.lic-tmpl").all_text_contents()
+    assert any("CONTRIBUTORS" in p for p in panels) and any("OWNERSHIP SNAPSHOT" in p for p in panels)
+    assert "BOX0" not in page.locator("#current-body").inner_text()
+
+
+@pytest.mark.parametrize("lang", LANGUAGES)
+def test_language_choice_applies_and_is_kept(open_page, lang):
+    page = open_page(width=390)
+    page.click("#lang-trigger")
+    page.locator(".lang-option").nth(LANGUAGES.index(lang)).click()
+    assert page.evaluate("document.documentElement.lang") == lang
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.reload()
+    page.wait_for_selector("#current-body .lic-clause")
+    assert page.evaluate("document.documentElement.lang") == lang
+    assert f"lang={lang}" in page.get_attribute("#nav-breren", "href")
+
+
+def test_translated_edition_can_show_the_original(open_page):
+    page = open_page(locale="gl-ES")
+    page.click("details.archive > summary")
+    page.click("details.archive-entry > summary")
+    page.wait_for_selector("#v1-notice", state="visible")
+    page.click("#v1-original-toggle")
+    page.wait_for_selector("#v1-notice", state="hidden")
+
+
+def test_theme_button_switches_and_is_kept(open_page):
+    page = open_page(scheme="light")
+    page.click("#theme-toggle")
+    page.reload()
+    assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+
+
+def test_card_folds_and_unfolds(open_page):
+    page = open_page()
+    page.click("#current-condense-toggle")
+    assert not page.is_visible("#current-body")
+    page.click("#current-condense-toggle")
+    assert page.is_visible("#current-body")
+
+
+def test_failed_load_says_so(open_page):
+    page = open_page(block="**/license-text/**")
+    page.wait_for_function("document.getElementById('current-body').textContent.includes('Unable to load')")

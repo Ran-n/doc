@@ -6,14 +6,21 @@
 
 /* Gruvbox palette: https://github.com/morhetz/gruvbox */
 :root { color-scheme: light dark; }
+/* A theme picked on the page also sets the browser's own parts, not the OS setting. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
 :root, :root[data-theme="dark"] {
-  --bg: #282828; --bg-alt: #1d2021; --fg: #ebdbb2; --fg-muted: #a89984;
+  --bg: #282828; --bg-alt: #1d2021; --fg: #ebdbb2;
+  --fg-muted: #bdae93; /* gruvbox dark fg3: fg4 is under 4.5:1 on bg1 */
   --card-bg: #3c3836; --card-border: #504945; --accent: #fe8019;
-  --shadow: rgba(0, 0, 0, 0.45); --blue: #83a598; --violet: #d3869b; --orange: #fe8019;
+  --shadow: rgba(0, 0, 0, 0.45); --blue: #83a598; --orange: #fe8019;
+  --violet: #da93a6; /* gruvbox dark purple, a shade lighter: 4.8:1 on bg1 */
 }
 :root[data-theme="light"] {
-  --bg: #fbf1c7; --bg-alt: #f2e5bc; --fg: #3c3836; --fg-muted: #7c6f64;
-  --card-bg: #ebdbb2; --card-border: #d5c4a1; --accent: #d65d0e;
+  --bg: #fbf1c7; --bg-alt: #f2e5bc; --fg: #3c3836;
+  --fg-muted: #665c54; /* gruvbox light fg3: fg4 is under 4.5:1 on bg1 */
+  --card-bg: #ebdbb2; --card-border: #d5c4a1;
+  --accent: #a63703; /* gruvbox light faded orange, a shade darker: 4.8:1 on bg1, 5.8:1 with bg0 */
   --shadow: rgba(60, 45, 20, 0.15); --blue: #076678; --violet: #8f3f71; --orange: #d65d0e;
 }
 :root {
