@@ -1,7 +1,7 @@
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:51.603239
-Revised: 2026/12/23 15:31:58.161294
+Revised: 2026/12/23 16:27:43.720560
 
 Serves docs/ on a free local port and opens the page in a headless Chromium.
 """
@@ -26,10 +26,15 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         """Keep requests out of the test output."""
 
 
+class PageServer(http.server.ThreadingHTTPServer):
+    # The default queue of 5 refused some of the ~18 files the page asks for at once.
+    request_queue_size = 128
+
+
 @pytest.fixture(scope="session")
 def site():
     handler = functools.partial(QuietHandler, directory=ROOT / "docs")
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    server = PageServer(("127.0.0.1", 0), handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{server.server_port}/"
     server.shutdown()
