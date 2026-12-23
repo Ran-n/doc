@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:51.603239
-Revised: 2026/12/23 15:09:00.475631
+Revised: 2026/12/23 15:22:05.882954
 
 Serves docs/ on a free local port and opens the page in a headless Chromium.
 """

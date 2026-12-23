@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:52.322538
-Revised: 2026/12/23 15:09:00.787846
+Revised: 2026/12/23 15:22:06.048749
 
 The license page in a real browser: both themes, wide and narrow, every language.
 """

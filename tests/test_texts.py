@@ -1,8 +1,7 @@
-#!/usr/bin/env python3
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:53.472475
-Revised: 2026/12/23 15:09:01.232605
+Revised: 2026/12/23 15:22:06.135046
 
 The license texts: the copies agree, and the page lists exactly the files that exist.
 """
