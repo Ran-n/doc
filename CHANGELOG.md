@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/23 15:05:02.515713
++ Revised: 	2026/12/23 15:31:59.385484
 -->
 
 # Changelog
@@ -30,6 +30,11 @@ All notable changes to this project are documented here.
 - **Codeberg Pages showed no license text** — its copy of the page asked for text files that had never been published there
 - **Hard-to-read small text on the license page** — grey and orange text in the light theme, and grey and purple text in the dark theme, now have a contrast of at least 4.5:1, with breren.com's colors where it has one
 - Scrollbars and form controls follow the theme picked on the page, not the system's
+- **Visitors' addresses went to Google** — the license page loaded its fonts from Google's servers; it now serves them itself, so reading it contacts nobody else
+- **Language menu without arrow keys** — the arrow keys, Home and End move through it, opening it goes to the current language, and the focused language has a visible outline
+- **Folding the text and "View original" were forgotten** — both choices are now kept between visits
+- Screen readers read untranslated license text as English, and the footer is no longer part of the main content
+- The page doesn't animate or scroll smoothly when the system asks for less motion
 
 ---
 

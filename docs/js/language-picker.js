@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 15:05:01.382068
-+ Revised: 	2026/12/23 15:05:01.382068
++ Revised: 	2026/12/23 15:31:57.557051
 */
 
 // The language menu in the header: a button with the current language and the list it opens.
@@ -16,6 +16,16 @@ function setOpen(open) {
   byId('lang-trigger').setAttribute('aria-expanded', String(open));
 }
 
+// Moves through the open menu; the ends wrap around.
+function moveFocus(key) {
+  var options = Array.from(byId('lang-menu').querySelectorAll('.lang-option'));
+  var at = options.indexOf(document.activeElement);
+  var next = { ArrowDown: at + 1, ArrowUp: at < 0 ? -1 : at - 1, Home: 0, End: -1 }[key];
+  if (next === undefined) return false;
+  options.at(next % options.length).focus();
+  return true;
+}
+
 function createOption(lang, onPick) {
   var li = document.createElement('li');
   li.setAttribute('role', 'presentation');
@@ -27,6 +37,7 @@ function createOption(lang, onPick) {
   btn.addEventListener('click', function () {
     onPick(lang.code);
     setOpen(false);
+    byId('lang-trigger').focus();
   });
   li.appendChild(btn);
   return li;
@@ -46,11 +57,16 @@ export function setupLanguagePicker(onPick) {
   var menu = byId('lang-menu');
   LANGUAGES.forEach(function (lang) { menu.appendChild(createOption(lang, onPick)); });
   updateLanguagePicker();
-  trigger.addEventListener('click', function () { setOpen(menu.hidden); });
+  trigger.addEventListener('click', function () {
+    setOpen(menu.hidden);
+    if (!menu.hidden) menu.querySelector('[aria-selected="true"]').focus();
+  });
   document.addEventListener('click', function (e) {
     if (!menu.hidden && !e.target.closest('.lang-picker')) setOpen(false);
   });
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !menu.hidden) { setOpen(false); trigger.focus(); }
+    if (menu.hidden) return;
+    if (e.key === 'Escape') { setOpen(false); trigger.focus(); }
+    if (moveFocus(e.key)) e.preventDefault();
   });
 }

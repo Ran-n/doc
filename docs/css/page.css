@@ -1,8 +1,25 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 14:48:29.982420
-+ Revised: 	2026/12/23 14:48:29.982420
++ Revised: 	2026/12/23 15:31:56.154951
 */
+
+/* Served from here, not from Google, so nobody else learns who reads the page. Licenses: docs/fonts/*-OFL.txt */
+
+@font-face {
+  font-family: 'Unbounded'; font-weight: 200 900; font-display: swap;
+  src: url(../fonts/unbounded.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope'; font-weight: 200 800; font-display: swap;
+  src: url(../fonts/manrope.woff2) format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono'; font-weight: 100 800; font-display: swap;
+  src: url(../fonts/jetbrains-mono.woff2) format('woff2');
+}
 
 /* Gruvbox palette: https://github.com/morhetz/gruvbox */
 :root { color-scheme: light dark; }
@@ -13,7 +30,7 @@
   --bg: #282828; --bg-alt: #1d2021; --fg: #ebdbb2;
   --fg-muted: #bdae93; /* gruvbox dark fg3: fg4 is under 4.5:1 on bg1 */
   --card-bg: #3c3836; --card-border: #504945; --accent: #fe8019;
-  --shadow: rgba(0, 0, 0, 0.45); --blue: #83a598; --orange: #fe8019;
+  --shadow: rgba(0, 0, 0, 0.45);
   --violet: #da93a6; /* gruvbox dark purple, a shade lighter: 4.8:1 on bg1 */
 }
 :root[data-theme="light"] {
@@ -21,13 +38,11 @@
   --fg-muted: #665c54; /* gruvbox light fg3: fg4 is under 4.5:1 on bg1 */
   --card-bg: #ebdbb2; --card-border: #d5c4a1;
   --accent: #a63703; /* gruvbox light faded orange, a shade darker: 4.8:1 on bg1, 5.8:1 with bg0 */
-  --shadow: rgba(60, 45, 20, 0.15); --blue: #076678; --violet: #8f3f71; --orange: #d65d0e;
+  --shadow: rgba(60, 45, 20, 0.15); --violet: #8f3f71;
 }
 :root {
   --bg-panel: var(--card-bg);
-  --lead: var(--card-border);
   --fg-dim: var(--fg-muted);
-  --radius: 3px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -80,7 +95,8 @@ header.site {
 :root[data-theme="light"] .brand-home .inner  { stroke: #635d59; }
 :root[data-theme="light"] .brand-home .hut    { fill: #6b4423; }
 @media (prefers-reduced-motion: reduce) {
-  .brand-home svg { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
   .brand-home:hover svg, .brand-home:focus-visible svg { transform: none; }
 }
 
@@ -106,9 +122,10 @@ header.site {
   background: transparent; color: var(--fg); padding: 0.45rem 0.55rem; font-size: 0.84rem;
 }
 .lang-option:hover, .lang-option:focus-visible {
-  background: color-mix(in srgb, var(--accent) 18%, transparent); outline: none;
+  background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--fg);
 }
-.lang-option[aria-selected="true"] { font-weight: 700; color: var(--accent); }
+.lang-option:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.lang-option[aria-selected="true"] { font-weight: 700; }
 .flag { flex: none; display: inline-flex; width: 1.2rem; height: 1.2rem; line-height: 1.2rem; }
 .flag svg { width: 100%; height: 100%; border-radius: 2px; }
 .theme-btn {
@@ -129,12 +146,6 @@ h1 {
   font-size: clamp(1.8rem, 4.4vw, 2.6rem); margin: 0 0 0.8rem;
 }
 .lede { color: var(--fg-muted); max-width: 46ch; margin: 0; font-size: 1.05rem; }
-
-.badge {
-  display: inline-block; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em;
-  text-transform: uppercase; background: var(--accent); color: var(--bg);
-  padding: 0.18rem 0.55rem; border-radius: 999px; margin-left: 0.6rem; vertical-align: middle;
-}
 
 section.doc-section { padding: 1.5rem 0; }
 h2 {
@@ -290,7 +301,6 @@ details.archive-entry[open] .archive-entry-title .chevron { transform: rotate(90
 .archive-entry-date {
   font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--fg-dim);
 }
-.archive-entry-note { padding: 0 1rem 0.9rem; margin: 0; color: var(--fg-dim); font-size: 0.86rem; }
 details.archive-entry .license-card { margin: 0 1rem 1rem; }
 
 footer.site {

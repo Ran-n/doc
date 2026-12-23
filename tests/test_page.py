@@ -1,7 +1,7 @@
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:52.322538
-Revised: 2026/12/23 15:22:06.048749
+Revised: 2026/12/23 15:31:58.666782
 
 The license page in a real browser: both themes, wide and narrow, every language.
 """
@@ -40,6 +40,7 @@ def test_all_text_is_readable_and_nothing_overflows(open_page, scheme, width):
     page = open_page(scheme=scheme, width=width)
     page.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
     page.wait_for_selector("#v1-body .lic-clause")
+    page.click("#lang-trigger")
     assert page.evaluate("document.documentElement.dataset.theme") == scheme
     assert page.evaluate(LOW_CONTRAST) == {}
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
@@ -72,8 +73,13 @@ def test_translated_edition_can_show_the_original(open_page):
     page.click("details.archive > summary")
     page.click("details.archive-entry > summary")
     page.wait_for_selector("#v1-notice", state="visible")
+    assert page.get_attribute("#v1-body", "lang") == "gl"
+    assert page.get_attribute("#current-body", "lang") == "en"
     page.click("#v1-original-toggle")
     page.wait_for_selector("#v1-notice", state="hidden")
+    page.reload()
+    page.wait_for_selector("#v1-body .lic-clause", state="attached")
+    assert page.get_attribute("#v1-body", "lang") == "en"
 
 
 def test_theme_button_switches_and_is_kept(open_page):
@@ -87,6 +93,10 @@ def test_card_folds_and_unfolds(open_page):
     page = open_page()
     page.click("#current-condense-toggle")
     assert not page.is_visible("#current-body")
+    page.reload()
+    page.wait_for_selector("#current-body .lic-clause", state="attached")
+    assert not page.is_visible("#current-body")
+    assert page.get_attribute("#current-condense-toggle", "aria-expanded") == "false"
     page.click("#current-condense-toggle")
     assert page.is_visible("#current-body")
 
@@ -94,3 +104,41 @@ def test_card_folds_and_unfolds(open_page):
 def test_failed_load_says_so(open_page):
     page = open_page(block="**/license-text/**")
     page.wait_for_function("document.getElementById('current-body').textContent.includes('Unable to load')")
+
+
+def test_language_menu_works_with_the_keyboard(open_page):
+    page = open_page()
+    focused = "document.activeElement.textContent.trim()"
+    page.focus("#lang-trigger")
+    page.keyboard.press("Enter")
+    assert page.evaluate(focused) == "English"
+    page.keyboard.press("ArrowUp")
+    assert page.evaluate(focused) == "Galego"
+    page.keyboard.press("ArrowUp")
+    assert page.evaluate(focused) == "日本語"
+    page.keyboard.press("ArrowDown")
+    assert page.evaluate(focused) == "Galego"
+    page.keyboard.press("Escape")
+    assert not page.is_visible("#lang-menu")
+    assert page.evaluate("document.activeElement.id") == "lang-trigger"
+
+
+@pytest.mark.parametrize(("origin", "lang"), [("https://breren.com", "gl"), ("https://example.com", "en")])
+def test_only_trusted_sites_can_set_language_and_theme(open_page, origin, lang):
+    page = open_page(scheme="light")
+    page.evaluate(
+        "origin => dispatchEvent(new MessageEvent('message',"
+        " { origin, data: { type: 'rn-preset', lang: 'gl', theme: 'dark' } }))",
+        origin,
+    )
+    assert page.evaluate("document.documentElement.lang") == lang
+    assert page.evaluate("document.documentElement.dataset.theme") == ("dark" if lang == "gl" else "light")
+
+
+def test_works_when_the_browser_blocks_storage(open_page):
+    blocked = "Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('blocked'); } })"
+    page = open_page(scheme="light", script=blocked)
+    page.click("#theme-toggle")
+    assert page.evaluate("document.documentElement.dataset.theme") == "dark"
+    page.click("#theme-toggle")
+    assert page.evaluate("document.documentElement.dataset.theme") == "light"

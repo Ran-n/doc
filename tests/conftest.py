@@ -1,7 +1,7 @@
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:51.603239
-Revised: 2026/12/23 15:22:05.882954
+Revised: 2026/12/23 15:31:58.161294
 
 Serves docs/ on a free local port and opens the page in a headless Chromium.
 """
@@ -49,11 +49,13 @@ def open_page(browser, site):
     """Opens the page in a fresh profile; fails the test on any script error or failed local request."""
     contexts, problems = [], []
 
-    def _open(scheme="light", width=1280, locale="en-US", block=None):
+    def _open(scheme="light", width=1280, locale="en-US", block=None, script=None):
         context = browser.new_context(color_scheme=scheme, viewport={"width": width, "height": 900}, locale=locale)
         contexts.append(context)
         page = context.new_page()
-        page.route("**/fonts.g*/**", lambda route: route.abort())
+        page.on("request", lambda r: r.url.startswith(site) or problems.append(f"outside request: {r.url}"))
+        if script:
+            page.add_init_script(script)
         if block:
             page.route(block, lambda route: route.abort())
             page.goto(site)
