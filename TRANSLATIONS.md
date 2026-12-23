@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/08/04 18:26:57.404232
-+ Revised: 	2026/12/22 09:51:50.625650
++ Revised: 	2026/12/23 15:05:02.451212
 -->
 
 # License translation backlog
@@ -50,12 +50,12 @@ v1.0 is short (~80 lines). Only Chinese (`zh`) is still missing.
 
 1. Translate `pbl-v2.0.en.txt` (or `pbl-v1.0.en.txt`) into the target language,
    preserving every structural convention documented in the parser comments in
-   `docs/index.html` (`renderLicenses` / `parseLicenseText` area): section dividers,
+   `docs/js/license-parser.js`: section dividers,
    `N.`/`Na.` clause numbering, `"Term"`-alone-on-a-line definitions, `- ` bullets,
    `a) ` lettered items, and all literal file-format field names/paths/extensions
    left untranslated.
 2. Save it as `docs/license-text/pbl-<version>.<lang>.txt`.
-3. Add the language code to that version's list in `TRANSLATIONS` near the top of
-   the license-text code in `docs/index.html`. The page only asks for the files that
+3. Add the language code to that version's list in `TRANSLATIONS` in
+   `docs/js/editions.js`. The page only asks for the files that
    list names, so a missing translation never shows up as a failed request; a file
    that isn't listed is never shown.

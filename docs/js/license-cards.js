@@ -1,0 +1,103 @@
+/*
++ Authors: 	Ran# <ran.hash@proton.me>
++ Created: 	2026/12/23 14:48:33.107673
++ Revised: 	2026/12/23 15:05:02.115438
+*/
+
+// The license cards: loads each text, renders it, and runs the card buttons.
+
+import { TRANSLATIONS } from './editions.js';
+import { currentLang, t } from './i18n.js';
+import { parseLicenseText } from './license-parser.js';
+
+// showOriginal: when true, that card shows the English original even though the
+// page's UI language is a translation. Each card's own button toggles it.
+var CARDS = [
+  { edition: 'pbl-v2.0', body: 'current-body', notice: 'lic-notice', toggle: 'current-original-toggle', showOriginal: false },
+  { edition: 'pbl-v1.0', body: 'v1-body', notice: 'v1-notice', toggle: 'v1-original-toggle', showOriginal: false }
+];
+var texts = {};
+var renderToken = 0;
+
+function fetchLicenseText(key) {
+  if (!texts[key]) {
+    texts[key] = fetch('license-text/' + key + '.txt').then(function (res) {
+      if (!res.ok) throw new Error('missing license text: ' + key);
+      return res.text();
+    });
+  }
+  return texts[key];
+}
+
+export function renderLicenses() {
+  var token = ++renderToken;
+  CARDS.forEach(function (card) { renderCard(card, token); });
+}
+
+function renderCard(card, token) {
+  var body = document.getElementById(card.body);
+  // Whether a translation exists for the UI language, whatever the card shows
+  // now — decides whether the toggle button shows at all.
+  var hasTranslation = currentLang !== 'en' && TRANSLATIONS[card.edition].indexOf(currentLang) !== -1;
+  var translated = hasTranslation && !card.showOriginal;
+  var key = card.edition + '.' + (translated ? currentLang : 'en');
+
+  // Hide any notice left over from a previous language immediately —
+  // otherwise it stays on screen (showing the wrong language) until this
+  // fetch resolves, instead of disappearing the moment the switch happens.
+  document.getElementById(card.notice).hidden = true;
+
+  fetchLicenseText(key)
+    .then(function (text) {
+      if (token !== renderToken) return; // superseded by a later language switch
+      body.replaceChildren(parseLicenseText(text));
+      showCardControls(card, hasTranslation, translated);
+    })
+    .catch(function (err) {
+      console.error('License text ' + key + ' failed to load:', err);
+      delete texts[key]; // let a later render try again
+      if (token === renderToken) body.textContent = t('load_error');
+    });
+}
+
+function showCardControls(card, hasTranslation, translated) {
+  var notice = document.getElementById(card.notice);
+  notice.hidden = !translated;
+  notice.textContent = translated ? t('translation_notice') : '';
+  var toggle = document.getElementById(card.toggle);
+  toggle.hidden = !hasTranslation;
+  toggle.textContent = translated ? t('view_original') : t('view_translation');
+}
+
+export function setupOriginalToggles() {
+  CARDS.forEach(function (card) {
+    document.getElementById(card.toggle).addEventListener('click', function () {
+      card.showOriginal = !card.showOriginal;
+      renderLicenses();
+    });
+  });
+}
+
+// Lets the current PBL text be condensed away without framing it as one
+// entry in a version list — a plain toggle on the card itself, not a
+// <details> accordion like the archive entries use.
+var currentCondensed = false;
+
+export function updateCondenseLabel() {
+  var btn = document.getElementById('current-condense-toggle');
+  if (!btn) return;
+  var label = currentCondensed ? t('expand_label') : t('condense_label');
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+}
+
+export function setupCondenseToggle() {
+  var btn = document.getElementById('current-condense-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    currentCondensed = !currentCondensed;
+    btn.closest('.license-card').classList.toggle('lic-condensed', currentCondensed);
+    btn.setAttribute('aria-expanded', String(!currentCondensed));
+    updateCondenseLabel();
+  });
+}
