@@ -1,13 +1,13 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 14:48:45.655497
-+ Revised: 	2026/12/23 15:05:02.036856
++ Revised: 	2026/12/23 16:24:43.902045
 */
 
 // Reads a license text and builds its page markup; license-render.js draws each section.
 //
 // The license text itself lives outside this file, one plain-text file per
-// version+language under license-text/ (e.g. license-text/pbl-v2.0.es.txt),
+// version+language under license-text/ (e.g. license-text/pbl-v1.0.es.txt),
 // fetched on demand and turned into styled document markup at render time
 // instead of a monospace dump. The parser relies only on formatting
 // conventions that every translation preserves exactly:

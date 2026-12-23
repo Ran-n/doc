@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/06/18 12:58:21.424229
-+ Revised: 	2026/12/23 15:05:02.392604
++ Revised: 	2026/12/23 16:24:44.069237
 -->
 
 # TODO
@@ -14,11 +14,11 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md`.
 |:-----:|:-------:|
 | **1** | **0** |
 
-Next item number: 6
+Next item number: 7
 
 ## Index
 
-- [5. Put PBL v2.1 in force](#5-put-pbl-v21-in-force)
+- [6. Translate PBL v2.1](#6-translate-pbl-v21)
 
 ## Adding an item
 
@@ -86,51 +86,31 @@ Next item number: 6
 
 ---
 
-## 5. Put PBL v2.1 in force
+## 6. Translate PBL v2.1
 
-**Why:** the owner is reviewing a draft of PBL v2.1. It is kept outside this repo until it is approved, so
-nobody mistakes it for the license in force, which is v2.0. **Start only once the owner has approved the text.**
-**Goal:** v2.1 is the current license here and on the license page, and v2.0 is an earlier edition that stays readable.
+**Why:** the license page speaks eight languages, but v2.1 exists only in English, so everyone else reads the English
+text. Every project ships in Galician and English, so Galician comes first.
+**Goal:** a visitor reads v2.1 in their language, with the notice that the English text is the binding one (clause 47).
 
 ### Behaviour
-- Decisions the owner made on 2026-12-23, which the approved text must keep:
-  - **Public votes (clause 20a):** votes are secret unless the owners get 7 days to object first. Each answer is a
-    clearsigned OK or OBJECT file in `governance/consents/`. Silence accepts, a late objection has no effect, and one
-    objection keeps the vote secret. A declared absence doesn't extend the 7 days or block the vote. No category of
-    vote is exempt, and urgency doesn't skip the step.
-  - **Floors (clause 7a):** a floor goes down only with its holder's own signed agreement, on top of the vote.
-  - **Contributions (clause 31a):** contributors keep the copyright in their code and give the Founder a permanent
-    license to use, relicense and sell it.
-- Projects released under v2.0 stay under v2.0 until each one upgrades by itself (clause 30).
-- The page shows v2.1 as current and v2.0 and v1.0 as earlier editions, in all eight languages of the page.
-- A language without a translation of v2.1 shows the English text, as today.
+- Order: gl, es, pt, fr, de, zh, ja. Each language ships alone, complete; a half-translated text is never published.
+- "View original" and the courtesy notice appear by themselves for a language that has a text.
 
 ### Out of scope
-- Upgrading other projects to v2.1: each one does it in its own repo.
+- v2.0 and older editions.
 
 ### Implementation
-1. Voto (its own repo) must first support the v2.1 formats: the commitment text of clause 21b, the consent files of
-   clause 20a, and the tally file named after the voter. Until it does, v2.1 has no working tool for secret votes.
-2. `LICENSE`: replace it with the approved text, without its DRAFT line. Copy it to `licenses/pbl_v2.1.md` and
-   `docs/license-text/pbl-v2.1.en.txt`. `licenses/pbl_v2.0.md` stays as it is.
-3. `docs/js/editions.js`: add `'pbl-v2.1': ['en']`. `docs/js/license-cards.js`: point the first record of `CARDS`
-   at `pbl-v2.1`, and add a record for v2.0 like v1.0's.
-4. `docs/index.html`: the version pill, the dates, and an archive entry for v2.0 linking `licenses/pbl_v2.0.md`.
-5. `docs/js/strings.js`: in all eight languages, the date in force, "Earlier editions (2)", and the title and date
-   of v2.0.
-6. `CONTRIBUTORS`: "Governed by the PayBack License (PBL) v2.1", and the legend line for `[x%]` from clause 18.
-7. Translate v2.1 into Galician first, then the other languages, following `TRANSLATIONS.md`.
+1. Translate `docs/license-text/pbl-v2.1.en.txt` following "Adding a translation" in `TRANSLATIONS.md`, a section at
+   a time. Keep one word for each defined term through the whole text. Galician follows the RAG norm.
+2. Compare it with the English text clause by clause: same clauses, items, numbers, percentages and periods.
+3. Save it as `docs/license-text/pbl-v2.1.<lang>.txt` and add the code to `docs/js/editions.js`.
 
 ### Tests
-- `tests/test_texts.py`: already fails while the copies, the translation list or the version in the docs disagree.
-- `tests/test_page.py`: the last clause becomes 51, `7a.`, `13a.`, `20a.` and `31a.` are shown, and the v2.0 card opens.
+- `tests/test_texts.py` already checks the clause numbers and the list of texts. Add one check that every translation has
+  the same clauses, letters included, and the same file names and percentages as the English text.
 
 ### Docs
-- `README.md`, `CONTRIBUTING.md`, `TRANSLATIONS.md`: name v2.1, and list v2.0 as archived. CONTRIBUTING's License
-  section explains in a sentence what clause 31a grants.
-- Changelog: "PBL v2.1 is the current license; v2.0 moved to the earlier editions".
+- `TRANSLATIONS.md`: mark the language as done. Changelog: "PBL v2.1 in <language>".
 
 ### Done when
-- [ ] The owner approved the text.
-- [ ] `bash scripts/ci.sh` passes.
-- [ ] The page shows v2.1, v2.0 and v1.0 on GitHub, GitLab and Codeberg Pages.
+- [ ] All seven translations are on the page, in both themes, on a phone width too.

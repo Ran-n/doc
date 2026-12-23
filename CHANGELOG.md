@@ -1,12 +1,30 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/23 15:31:59.385484
++ Revised: 	2026/12/23 16:24:44.097051
 -->
 
 # Changelog
 
 All notable changes to this project are documented here.
+
+---
+
+## [2026-12-23] (2)
+
+### Added
+- **PBL v2.1, the current license** — `LICENSE`, `licenses/pbl_v2.1.md` and the license page. Projects released under v2.0 stay under it until they upgrade. The main changes:
+  - a Founder's or contributor's floor goes down only with that person's own signed agreement, in forks too (clause 7a)
+  - contributors keep their copyright and license their work to the Founder (31a); they are paid within 60 days (13a)
+  - a public vote needs a 7-day period in which any owner can object (20a), and a secret vote can't be copied (21b)
+  - advertising, selling user data and training paid AI models count as commercial use; donations don't (3)
+  - anyone may modify the software and share it for non-commercial purposes, offering its source (26, 51)
+  - removing a contributor needs a notice, evidence and 14 days to answer (32)
+  - new clauses on language, notices, non-commercial breaches and leaving a project (47 to 50)
+
+### Changed
+- PBL v2.0 moved to the earlier editions on the license page
+- CONTRIBUTING says what contributors license and what they keep
 
 ---
 

@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 10:11:02.891629
-+ Revised: 	2026/12/23 14:52:40.209146
++ Revised: 	2026/12/23 16:24:44.013521
 -->
 
 # Contributing
@@ -129,7 +129,9 @@ Rules:
 
 ## License
 
-By contributing, you agree that your work will be released under the [PayBack License (PBL) v2.0](LICENSE). Free for personal and non-commercial use. Commercial use requires a revenue-share agreement — contact [ran.hash@proton.me](mailto:ran.hash@proton.me).
+By contributing, you agree that your work will be released under the [PayBack License (PBL) v2.1](LICENSE). Free for personal and non-commercial use. Commercial use requires a revenue-share agreement — contact [ran.hash@proton.me](mailto:ran.hash@proton.me).
+
+You keep the copyright in what you write. By contributing you give the Founder a permanent license to use it, relicense it and sell it with the project, in return for the revenue share recorded for you, if any (clause 31a).
 
 **What qualifies as a meaningful contribution:** new features, bug fixes, and substantive code changes. Documentation, formatting, and comment-only changes do not qualify.
 

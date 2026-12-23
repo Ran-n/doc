@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 14:48:33.107673
-+ Revised: 	2026/12/23 15:35:21.384749
++ Revised: 	2026/12/23 16:24:43.876692
 */
 
 // The license cards: loads each text, renders it, and runs the card buttons.
@@ -15,7 +15,8 @@ import { readSetting, writeSetting } from './settings.js';
 // page's UI language is a translation. Each card's own button toggles it, and
 // the choice is kept.
 var CARDS = [
-  { edition: 'pbl-v2.0', body: 'current-body', notice: 'lic-notice', toggle: 'current-original-toggle' },
+  { edition: 'pbl-v2.1', body: 'current-body', notice: 'lic-notice', toggle: 'current-original-toggle' },
+  { edition: 'pbl-v2.0', body: 'v2-body', notice: 'v2-notice', toggle: 'v2-original-toggle' },
   { edition: 'pbl-v1.0', body: 'v1-body', notice: 'v1-notice', toggle: 'v1-original-toggle' }
 ];
 CARDS.forEach(function (card) { card.showOriginal = readSetting('rn-original-' + card.edition) === 'yes'; });

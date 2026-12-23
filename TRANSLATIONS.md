@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/08/04 18:26:57.404232
-+ Revised: 	2026/12/23 15:05:02.451212
++ Revised: 	2026/12/23 16:24:44.041702
 -->
 
 # License translation backlog
@@ -14,22 +14,26 @@ glance what's still outstanding.
 
 Language codes match the site's language picker: `gl, en, es, pt, fr, de, zh, ja`.
 
-## PBL v2.0 (current — `pbl-v2.0.<lang>.txt`)
+## PBL v2.1 (current — `pbl-v2.1.<lang>.txt`)
 
 | Lang | File | Status |
 |------|------|--------|
-| en | `pbl-v2.0.en.txt` | done (canonical) |
-| gl | `pbl-v2.0.gl.txt` | **missing** |
-| es | `pbl-v2.0.es.txt` | **missing** |
-| pt | `pbl-v2.0.pt.txt` | **missing** |
-| fr | `pbl-v2.0.fr.txt` | **missing** |
-| de | `pbl-v2.0.de.txt` | **missing** |
-| zh | `pbl-v2.0.zh.txt` | **missing** |
-| ja | `pbl-v2.0.ja.txt` | **missing** |
+| en | `pbl-v2.1.en.txt` | done (canonical) |
+| gl | `pbl-v2.1.gl.txt` | **missing** |
+| es | `pbl-v2.1.es.txt` | **missing** |
+| pt | `pbl-v2.1.pt.txt` | **missing** |
+| fr | `pbl-v2.1.fr.txt` | **missing** |
+| de | `pbl-v2.1.de.txt` | **missing** |
+| zh | `pbl-v2.1.zh.txt` | **missing** |
+| ja | `pbl-v2.1.ja.txt` | **missing** |
 
-None of the v2.0 translations exist yet. v2.0 is the long one (~2,000 lines of
+None of the v2.1 translations exist yet. v2.1 is the long one (~2,300 lines of
 governance, voting and forking clauses), so each language is best done a section at a
 time rather than in one go.
+
+## PBL v2.0 (superseded — `pbl-v2.0.<lang>.txt`)
+
+Only the English text exists. No translations are planned: v2.1 replaced it, and translating both would double the work.
 
 ## PBL v1.0 (superseded — `pbl-v1.0.<lang>.txt`)
 
@@ -48,7 +52,7 @@ v1.0 is short (~80 lines). Only Chinese (`zh`) is still missing.
 
 ## Adding a translation
 
-1. Translate `pbl-v2.0.en.txt` (or `pbl-v1.0.en.txt`) into the target language,
+1. Translate `pbl-v2.1.en.txt` (or `pbl-v1.0.en.txt`) into the target language,
    preserving every structural convention documented in the parser comments in
    `docs/js/license-parser.js`: section dividers,
    `N.`/`Na.` clause numbering, `"Term"`-alone-on-a-line definitions, `- ` bullets,

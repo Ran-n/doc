@@ -1,7 +1,7 @@
 """
 Authors: Ran# <ran.hash@proton.me>
 Created: 2026/12/23 14:48:52.322538
-Revised: 2026/12/23 15:31:58.666782
+Revised: 2026/12/23 16:24:44.124968
 
 The license page in a real browser: both themes, wide and narrow, every language.
 """
@@ -49,7 +49,8 @@ def test_all_text_is_readable_and_nothing_overflows(open_page, scheme, width):
 def test_whole_license_is_rendered(open_page):
     page = open_page()
     numbers = page.locator("#current-body .lic-num").all_text_contents()
-    assert numbers[0] == "1." and numbers[-1] == "46." and {"21a.", "21b.", "26b."} <= set(numbers)
+    assert numbers[0] == "1." and numbers[-1] == "51."
+    assert {"7a.", "13a.", "20a.", "21a.", "21b.", "26b.", "31a."} <= set(numbers)
     panels = page.locator("#current-body pre.lic-tmpl").all_text_contents()
     assert any("CONTRIBUTORS" in p for p in panels) and any("OWNERSHIP SNAPSHOT" in p for p in panels)
     assert "BOX0" not in page.locator("#current-body").inner_text()
@@ -71,7 +72,7 @@ def test_language_choice_applies_and_is_kept(open_page, lang):
 def test_translated_edition_can_show_the_original(open_page):
     page = open_page(locale="gl-ES")
     page.click("details.archive > summary")
-    page.click("details.archive-entry > summary")
+    page.click("#v1-entry > summary")
     page.wait_for_selector("#v1-notice", state="visible")
     assert page.get_attribute("#v1-body", "lang") == "gl"
     assert page.get_attribute("#current-body", "lang") == "en"
@@ -80,6 +81,16 @@ def test_translated_edition_can_show_the_original(open_page):
     page.reload()
     page.wait_for_selector("#v1-body .lic-clause", state="attached")
     assert page.get_attribute("#v1-body", "lang") == "en"
+
+
+def test_previous_edition_stays_readable(open_page):
+    page = open_page(locale="gl-ES")
+    page.click("details.archive > summary")
+    page.click("#v2-entry > summary")
+    page.wait_for_selector("#v2-body .lic-clause", state="visible")
+    assert page.inner_text("#v2-title") == "Versión 2.0"
+    assert page.locator("#v2-body .lic-num").all_text_contents()[-1] == "46."
+    assert not page.is_visible("#v2-original-toggle")
 
 
 def test_theme_button_switches_and_is_kept(open_page):

@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 14:48:45.944470
-+ Revised: 	2026/12/23 15:05:02.177110
++ Revised: 	2026/12/23 16:24:43.927796
 */
 
 // Starts the page: texts, language picker, theme, and the hand-off with breren.com.
@@ -40,9 +40,11 @@ function applyTexts() {
   document.getElementById('effective-note').textContent = t('effective_note');
   document.getElementById('archive-toggle-label').textContent = t('archive_toggle_label');
   document.getElementById('archive-intro').textContent = t('archive_intro');
-  document.getElementById('archive-tag-v1').textContent = t('archive_tag');
-  document.getElementById('v1-title').textContent = t('v1_title');
-  document.getElementById('v1-date').textContent = t('v1_date');
+  ['v1', 'v2'].forEach(function (edition) {
+    document.getElementById('archive-tag-' + edition).textContent = t('archive_tag');
+    document.getElementById(edition + '-title').textContent = t(edition + '_title');
+    document.getElementById(edition + '-date').textContent = t(edition + '_date');
+  });
   document.getElementById('footer-note').firstChild.textContent = t('footer_note');
   updateRawTitles();
   updateCondenseLabel();
@@ -52,10 +54,7 @@ function applyTexts() {
 }
 
 function updateRawTitles() {
-  ['current-link-raw-github', 'current-link-raw-gitlab', 'current-link-raw-codeberg',
-   'v1-link-raw-github', 'v1-link-raw-gitlab', 'v1-link-raw-codeberg'].forEach(function (id) {
-    var el = document.getElementById(id);
-    if (!el) return;
+  document.querySelectorAll('.lic-source-raw').forEach(function (el) {
     var platform = el.title.split('—').pop().trim();
     el.title = t('link_raw') + ' — ' + platform;
     el.setAttribute('aria-label', el.title);
