@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/06/18 12:58:21.273277
-+ Revised: 	2026/12/22 09:51:55.936423
++ Revised: 	2026/12/23 12:04:03.917297
 -->
 
 # doc
@@ -22,7 +22,7 @@ All Ran# projects are released under the [PayBack License (PBL) v2.0](https://gi
 
 Free for personal and non-commercial use. Commercial use requires a revenue-share agreement — contact [ran.hash@proton.me](mailto:ran.hash@proton.me).
 
-Past versions are archived in [`licenses/`](https://github.com/Ran-n/doc/tree/main/licenses): [PBL v1.0](https://github.com/Ran-n/doc/blob/main/licenses/pbl_v1.0.md).
+Every version is archived in [`licenses/`](https://github.com/Ran-n/doc/tree/main/licenses): [PBL v2.0](https://github.com/Ran-n/doc/blob/main/licenses/pbl_v2.0.md) (current, the same text as `LICENSE`) and [PBL v1.0](https://github.com/Ran-n/doc/blob/main/licenses/pbl_v1.0.md).
 
 Read it on the [license page](https://ran-n.github.io/doc/), with the earlier editions and translations of the text. Which translations exist is tracked in [TRANSLATIONS.md](TRANSLATIONS.md).
 

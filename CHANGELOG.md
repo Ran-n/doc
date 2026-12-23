@@ -1,12 +1,19 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/22 09:57:05.499296
++ Revised: 	2026/12/23 12:04:03.942185
 -->
 
 # Changelog
 
 All notable changes to this project are documented here.
+
+---
+
+## [2026-12-23]
+
+### Added
+- `licenses/pbl_v2.0.md` — the current license is archived again, as an exact copy of `LICENSE`; the README links it
 
 ---
 
