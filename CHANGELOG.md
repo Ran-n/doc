@@ -1,12 +1,19 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/23 23:16:54.398965
++ Revised: 	2026/12/24 01:12:42.785664
 -->
 
 # Changelog
 
 All notable changes to this project are documented here.
+
+---
+
+## [2026-12-24]
+
+### Removed
+- Codeberg: its links on the license page and `scripts/publish_codeberg_pages.sh`, which published the page there
 
 ---
 

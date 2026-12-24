@@ -1,7 +1,7 @@
 /*
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/12/23 14:48:45.944470
-+ Revised: 	2026/12/23 16:24:43.927796
++ Revised: 	2026/12/24 01:12:42.693128
 */
 
 // Starts the page: texts, language picker, theme, and the hand-off with breren.com.
@@ -18,8 +18,7 @@ import { readSetting, writeSetting } from './settings.js';
 var TRUSTED_ORIGINS = [
   'https://breren.com',
   'https://ran-n.github.io',
-  'https://ran-n.gitlab.io',
-  'https://ran-n.codeberg.page'
+  'https://ran-n.gitlab.io'
 ];
 
 window.addEventListener('message', function (e) {

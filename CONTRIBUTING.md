@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 10:11:02.891629
-+ Revised: 	2026/12/23 23:16:54.511229
++ Revised: 	2026/12/24 01:12:42.732654
 -->
 
 # Contributing
@@ -75,7 +75,7 @@ Run every check before you push. It needs [uv](https://docs.astral.sh/uv/) and N
 bash scripts/ci.sh
 ```
 
-GitHub publishes `docs/` on every push to `main`, and runs the checks only for pull requests. GitLab runs nothing. Codeberg Pages serves the `pages` branch instead, so after pushing `main` to Codeberg the maintainer runs `bash scripts/publish_codeberg_pages.sh`.
+GitHub publishes `docs/` on every push to `main`, and runs the checks only for pull requests. GitLab runs nothing.
 
 Planned work is in [TODO.md](TODO.md).
 
