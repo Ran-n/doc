@@ -2,7 +2,7 @@
 # ------------------------------------------------------------------------------
 #+ Authors: 	Ran# <ran.hash@proton.me>
 #+ Created: 	2026/12/23 14:48:51.055423
-#+ Revised: 	2026/12/23 23:16:54.603902
+#+ Revised: 	2026/12/24 09:39:42.706676
 # ------------------------------------------------------------------------------
 
 # Every check of this repo, side by side. It runs here before each push, and on GitHub for pull requests.
@@ -10,7 +10,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-ruff() { uvx ruff@0.17.8 "$@" --preview --line-length 120 tests; }
+ruff() { uvx ruff@0.17.8 "$@" --preview --line-length 120 scripts tests; }
 test_run() { uv run --no-project --python 3.13 --with pytest==9.2.0 --with playwright==1.66.1 "$@"; }
 
 check_scripts() { npx --yes eslint@10.17.0 docs/js; }

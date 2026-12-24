@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 19:02:30.613699
-+ Revised: 	2026/12/24 01:12:42.785664
++ Revised: 	2026/12/24 09:39:42.843403
 -->
 
 # Changelog
@@ -11,6 +11,12 @@ All notable changes to this project are documented here.
 ---
 
 ## [2026-12-24]
+
+### Added
+- `scripts/publish_gitlab_pages.py`, which publishes the license page to GitLab Pages from the PC, without GitLab's free minutes
+
+### Fixed
+- The GitLab copy of the license page showed v2.0 as the current license; it shows v2.1
 
 ### Removed
 - Codeberg: its links on the license page and `scripts/publish_codeberg_pages.sh`, which published the page there

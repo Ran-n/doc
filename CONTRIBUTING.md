@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/05/05 10:11:02.891629
-+ Revised: 	2026/12/24 01:12:42.732654
++ Revised: 	2026/12/24 09:39:42.803555
 -->
 
 # Contributing
@@ -75,7 +75,7 @@ Run every check before you push. It needs [uv](https://docs.astral.sh/uv/) and N
 bash scripts/ci.sh
 ```
 
-GitHub publishes `docs/` on every push to `main`, and runs the checks only for pull requests. GitLab runs nothing.
+GitHub publishes `docs/` on every push to `main`, and runs the checks only for pull requests. GitLab runs nothing by itself: after pushing a change of `docs/` there, the maintainer publishes its copy of the page from the PC with `python scripts/publish_gitlab_pages.py`.
 
 Planned work is in [TODO.md](TODO.md).
 

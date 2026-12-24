@@ -1,7 +1,7 @@
 <!--
 + Authors: 	Ran# <ran.hash@proton.me>
 + Created: 	2026/06/18 12:58:21.424229
-+ Revised: 	2026/12/23 16:24:44.069237
++ Revised: 	2026/12/24 09:39:42.742165
 -->
 
 # TODO
@@ -14,7 +14,7 @@ says otherwise. Ideas not planned yet live in `BACKLOG.md`.
 |:-----:|:-------:|
 | **1** | **0** |
 
-Next item number: 7
+Next item number: 8
 
 ## Index
 
